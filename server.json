@@ -3,7 +3,7 @@
   "name": "io.0xarchive/mcp",
   "title": "0xArchive Market Data",
   "description": "Hyperliquid and Lighter market data: order books, trades, candles, funding, OI, and webhooks",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "websiteUrl": "https://docs.0xarchive.io/mcp-server",
   "repository": {
     "url": "https://github.com/0xArchiveIO/0xarchive-mcp",
