@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "0xarchive",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Hyperliquid and Lighter market data through 0xArchive's hosted MCP server: order books, trades, candles, funding, open interest and coverage, with OAuth sign-in and no API key.",
   "author": {
     "name": "0xArchive",
