@@ -211,14 +211,24 @@ Install the plugin from the Hermes plugin catalog, then sign in once with your 0
 
 ```bash
 hermes plugins install 0xarchive --enable
+hermes mcp login 0xarchive
+```
+
+The second command opens the browser sign-in. Run it again whenever you need to sign in again.
+
+**Hermes v0.22.0 through v0.23.6** (check with `hermes --version`): install the plugin, then sign in with the command below.
+
+```bash
 hermes mcp add 0xarchive --url https://mcp.0xarchive.io/mcp --auth oauth --connect-timeout 300
 ```
 
-The second command opens the browser sign-in and saves the connection. Without the plugin, the same command adds the server on its own.
+**Without the plugin, on v1.0.0 or later:**
 
-The plugin asks before any tool that changes your account, such as creating a webhook or setting up your Terminal. The sign-in command replaces the plugin's entry with your own, so add `trust: untrusted` under `mcp_servers.0xarchive` in `config.yaml` to keep those prompts.
+```bash
+hermes mcp add 0xarchive --url https://mcp.0xarchive.io/mcp --auth oauth
+```
 
-To sign in again later, run `hermes mcp login 0xarchive`. Run `hermes mcp test 0xarchive` to check the connection. If prompted to choose tools, enable the markets and data you need.
+Both `add` commands save the server in `config.yaml`. To get approval prompts there, add `trust: untrusted` under `mcp_servers.0xarchive`. Run `hermes mcp test 0xarchive` to check a saved entry; it can't see a server that comes only from the plugin.
 
 [Hermes MCP documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp)
 
