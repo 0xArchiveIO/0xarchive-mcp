@@ -207,14 +207,14 @@ Grok starts the OAuth flow when the server is first used. In the terminal interf
 <details>
 <summary><strong>Hermes Agent</strong></summary>
 
-Install the plugin from the Hermes plugin catalog, then sign in once with your 0xArchive account:
+On Hermes v1.0.0 or later, install the plugin from the Hermes plugin catalog, then sign in once with your 0xArchive account:
 
 ```bash
 hermes plugins install 0xarchive --enable
 hermes mcp login 0xarchive
 ```
 
-The second command opens the browser sign-in. Run it again whenever you need to sign in again.
+The second command opens the browser sign-in. Run it again whenever you need to sign in again. Hermes asks before it runs a 0xArchive tool, market-data queries included. You can approve a tool once, for the session or always.
 
 **Hermes v0.22.0 through v0.23.6** (check with `hermes --version`): install the plugin, then sign in with the command below.
 
@@ -228,7 +228,7 @@ hermes mcp add 0xarchive --url https://mcp.0xarchive.io/mcp --auth oauth --conne
 hermes mcp add 0xarchive --url https://mcp.0xarchive.io/mcp --auth oauth
 ```
 
-Both `add` commands save the server in `config.yaml`. To get approval prompts there, add `trust: untrusted` under `mcp_servers.0xarchive`. Run `hermes mcp test 0xarchive` to check a saved entry; it can't see a server that comes only from the plugin.
+Both `add` commands save the server in `config.yaml`. Without a `trust` setting there, Hermes runs its tools without asking. To get approval prompts, add `trust: untrusted` under `mcp_servers.0xarchive`. Hermes v0.22.0 through v0.23.6 then asks only before tools that aren't marked read-only; v1.0.0 or later asks before every tool. Run `hermes mcp test 0xarchive` to check a saved entry; it can't see a server that comes only from the plugin.
 
 [Hermes MCP documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp)
 
